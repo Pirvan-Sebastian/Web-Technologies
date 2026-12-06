@@ -1,0 +1,17 @@
+În Postman:
+
+Pornește serverul cu npm start din folderul student/.
+
+Creează o cerere nouă și setează metoda POST.
+
+Introdu URL-ul: http://localhost:3000/api/events/1/bookings
+
+La Body, selectează raw, apoi formatul JSON.
+Introdu:
+
+{
+  "attendeeId": 42,
+  "seats": 2
+}
+
+Apasă Send. La succes, răspunsul va conține rezervarea și evenimentul, cu locurile disponibile actualizate.

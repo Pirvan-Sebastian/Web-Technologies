@@ -14,18 +14,18 @@ fieldset {
 }
 .error {
   min-height: 1.2em;
-  color: rgb(7, 211, 78);
+  color: rgb(211, 7, 7);
   margin: 0;
 }
 [aria-invalid="true"] {
-  outline: 2px solid rgb(6, 210, 101);
+  outline: 2px solid rgb(210, 6, 6);
 }
 #error-summary {
-  border: 2px solid rgb(45, 195, 8);
+  border: 2px solid rgb(195, 8, 8);
   padding: 1rem;
   margin-bottom: 1rem;
 }
 :focus-visible {
-  outline: 3px solid #011007;
+  outline: 3px solid #100101;
   outline-offset: 2px;
 }
