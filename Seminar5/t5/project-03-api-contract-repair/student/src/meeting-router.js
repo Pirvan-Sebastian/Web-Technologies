@@ -6,10 +6,7 @@ export function createMeetingRouter({ store }) {
   router.get("/", (request, response) => {
     const { sort = "title", order = "asc" } = request.query;
 
-    if (
-      sort !== "title" ||
-      (order !== "asc" && order !== "desc")
-    ) {
+    if (sort !== "title" || (order !== "asc" && order !== "desc")) {
       return response.status(400).json({
         error: {
           code: "invalid_sort",
@@ -23,8 +20,7 @@ export function createMeetingRouter({ store }) {
 
     meetings.sort(
       (a, b) =>
-        direction *
-        (a.title < b.title ? -1 : a.title > b.title ? 1 : 0),
+        direction * (a.title < b.title ? -1 : a.title > b.title ? 1 : 0),
     );
 
     return response.json({ data: meetings });
@@ -68,6 +64,19 @@ export function createMeetingRouter({ store }) {
 
     return response.json({ data: store.accept(meeting.id) });
   });
+
+  ////test
+
+  router.post("/addMeeting", (request, response) => {
+  const card = {
+    id: "m8",
+    title: "Alpha review2",
+    accepted: false,
+  };
+
+  const addedMeeting = store.add(card);
+  return response.status(201).json({ data: addedMeeting });
+});
 
   return router;
 }

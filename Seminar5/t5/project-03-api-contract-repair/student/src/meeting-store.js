@@ -15,9 +15,15 @@ export function createMeetingStore() {
     },
     accept: (id) => {
       const meeting = meetings.find((item) => item.id === id);
-      if (!meeting) throw new Error("Store accept requires an existing meeting");
+      if (!meeting)
+        throw new Error("Store accept requires an existing meeting");
       meeting.accepted = true;
       return { ...meeting };
+    },
+    add: (meeting) => {
+      const newMeeting = { ...meeting };
+      meetings.push(newMeeting);
+      return { ...newMeeting };
     },
   };
 }

@@ -1,8 +1,18 @@
-import { BookingExistsError, BookingValidationError, EventNotFoundError, SoldOutError } from "./errors.js";
+import {
+  BookingExistsError,
+  BookingValidationError,
+  EventNotFoundError,
+  SoldOutError,
+} from "./errors.js";
 import { UniqueConstraintError } from "sequelize";
 
 export async function bookSeats(database, request) {
-  const { eventId, attendeeId, seats, afterBookingCreated = async () => {} } = request;
+  const {
+    eventId,
+    attendeeId,
+    seats,
+    afterBookingCreated = async () => {},
+  } = request;
 
   if (!Number.isInteger(seats) || seats <= 0) {
     throw new BookingValidationError();
